@@ -1,0 +1,14 @@
+fastapi==0.165.0
+uvicorn[standard]>=0.35,<1
+streamlit==1.67.0
+sqlalchemy==2.1.9
+pg8000>=1.31,<2
+python-dotenv>=1.1,<2
+google-genai==3.6.1
+mcp>=1.0,<2
+google-api-python-client>=2.170,<3
+google-auth-oauthlib>=1.2,<2
+google-auth-httplib2>=0.2,<1
+APScheduler==3.11.3
+pandas==3.1.1
+requests==2.34.2
