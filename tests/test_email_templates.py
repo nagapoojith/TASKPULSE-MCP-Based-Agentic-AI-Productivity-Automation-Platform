@@ -113,3 +113,15 @@ def test_send_task_notification_email_uses_mocked_gmail(monkeypatch):
     assert "Task Completion Confirmation" in sent_payload["html_body"]
     assert "Completed" in sent_payload["html_body"]
     assert "taskpulse-logo" in sent_payload["inline_images"]
+
+
+def test_default_greeting_includes_naga_poojith(monkeypatch):
+    monkeypatch.delenv("TASKPULSE_USER_NAME", raising=False)
+    rendered_unset = email_templates.render_task_email({"title": "Check Greeting"})
+    assert "Hello NAGA POOJITH," in rendered_unset.html_body
+    assert "Hello NAGA POOJITH," in rendered_unset.text_body
+
+    monkeypatch.setenv("TASKPULSE_USER_NAME", "Workspace")
+    rendered_workspace = email_templates.render_task_email({"title": "Check Greeting"})
+    assert "Hello NAGA POOJITH," in rendered_workspace.html_body
+    assert "Hello NAGA POOJITH," in rendered_workspace.text_body

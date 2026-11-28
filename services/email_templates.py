@@ -17,6 +17,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # Brand mark asset located at app/assets/taskpulse_icon.png; swap path or set TASKPULSE_EMAIL_LOGO_URL to customize.
 DEFAULT_LOGO_PATH = PROJECT_ROOT / "app" / "assets" / "taskpulse_icon.png"
 DEFAULT_DASHBOARD_URL = "http://localhost:8501"
+DEFAULT_RECIPIENT_NAME = "NAGA POOJITH"
 IST = ZoneInfo("Asia/Kolkata")
 
 BRAND_PRIMARY = "#6C5CE7"
@@ -122,10 +123,10 @@ def get_dashboard_url(explicit_url: str | None = None) -> str:
 
 
 def get_recipient_name(explicit_name: str | None = None) -> str:
-    """Return workspace user display name when configured cleanly."""
+    """Return workspace user display name, defaulting to NAGA POOJITH when unset."""
     candidate = (explicit_name or os.getenv("TASKPULSE_USER_NAME", "")).strip()
     if candidate.lower() in ("", "workspace"):
-        return ""
+        return DEFAULT_RECIPIENT_NAME
     return candidate
 
 
